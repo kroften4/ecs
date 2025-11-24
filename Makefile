@@ -6,10 +6,10 @@ LFLAGS =
 ifdef DEBUG
 	CFLAGS += -ggdb -O0 -D DEBUG
 else
-	CFLAGS += -O1
+	CFLAGS += -O1 -D NDEBUG
 endif
 
-SRC = $(wildcard src/*.c)
+SRC = $(shell find src -name '*.c')
 OBJ = $(patsubst src/%.c, build/src/%.o, $(SRC))
 
 .PHONY: all clean
